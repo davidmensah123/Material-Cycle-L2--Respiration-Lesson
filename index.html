@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cellular Respiration - Interactive Lesson</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap');
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: #fdf2f8;
+            color: #1e293b;
+            font-size: 1.1rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 1.5rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn-action {
+            background-color: #be185d;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .btn-action:hover {
+            background-color: #9d174d;
+            transform: translateY(-2px);
+        }
+
+        .equation-box {
+            background: #fff1f2;
+            border: 2px solid #fecdd3;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .cloze-input {
+            border-bottom: 2px solid #f9a8d4;
+            background: transparent;
+            outline: none;
+            text-align: center;
+            width: 130px;
+            color: #be185d;
+            font-weight: 700;
+        }
+
+        svg {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .data-table input {
+            width: 60px;
+            text-align: center;
+            border: 1px solid #f9a8d4;
+            border-radius: 0.5rem;
+            background: #fff1f2;
+        }
+
+        .analysis-input {
+            border-bottom: 2px solid #d1fae5;
+            background: transparent;
+            outline: none;
+            padding: 2px 5px;
+            font-weight: 600;
+            color: #ffffff;
+        }
+        
+        .analysis-input::placeholder {
+            color: #a7f3d0;
+        }
+
+        .marker {
+            font-weight: 800;
+            margin-left: 8px;
+            font-size: 1.2rem;
+        }
+
+        /* Gas Exchange Simulation */
+        @keyframes diffuse-in {
+            0% { transform: translateY(-50px); opacity: 0; }
+            20% { opacity: 1; }
+            100% { transform: translateY(120px); opacity: 0; }
+        }
+        @keyframes diffuse-out {
+            0% { transform: translateY(120px); opacity: 0; }
+            20% { opacity: 1; }
+            100% { transform: translateY(-50px); opacity: 0; }
+        }
+        .molecule-co2 { animation: diffuse-in 3s infinite linear; }
+        .molecule-o2 { animation: diffuse-out 3s infinite linear; }
+
+        /* Osmosis Simulation */
+        @keyframes osmosis-move {
+            0% { transform: translate(0, 0); opacity: 0; }
+            20% { opacity: 1; }
+            100% { transform: translate(60px, 0); opacity: 0; }
+        }
+        .water-particle { animation: osmosis-move 2.5s infinite ease-in; }
+    </style>
+</head>
+<body class="p-4 md:p-10">
+
+    <div class="max-w-5xl mx-auto">
+        <!-- Header -->
+        <header class="text-center mb-12">
+            <h1 class="text-5xl md:text-6xl font-bold text-pink-900 mb-4 tracking-tight uppercase">Cellular Respiration</h1>
+            <div class="flex flex-wrap justify-center gap-3 text-sm font-bold uppercase tracking-widest text-pink-700">
+                <span>Mitochondria</span> • <span>Aerobic</span> • <span>Anaerobic</span> • <span>Fermentation</span>
+            </div>
+        </header>
+
+        <!-- Learning Objectives -->
+        <div class="card bg-pink-900 text-white border-b-8 border-pink-700">
+            <h2 class="text-2xl font-bold mb-4 flex items-center gap-2">🎯 Learning Objectives</h2>
+            <ul class="list-disc list-inside space-y-2 text-pink-100">
+                <li>Describe aerobic and anaerobic respiration.</li>
+                <li>Explain the differences between aerobic and anaerobic processes.</li>
+                <li>Investigate factors affecting fermentation in yeast.</li>
+            </ul>
+        </div>
+
+        <!-- Section 1: What is Respiration? -->
+        <section class="card">
+            <h2 class="text-3xl font-bold text-pink-900 mb-6">1. The Energy Release Process</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div class="space-y-4">
+                    <p><strong>Cellular respiration</strong> is a chemical process that releases energy using glucose, either with or without oxygen.</p>
+                    <div class="bg-orange-50 p-4 rounded-xl border border-orange-100">
+                        <p class="font-bold text-orange-800 underline">Exothermic Reaction</p>
+                        <p class="text-sm">Respiration gives off heat energy. <strong>Exo</strong> (Exit) + <strong>Thermic</strong> (Heat).</p>
+                    </div>
+                </div>
+                <div class="bg-stone-50 p-6 rounded-3xl text-center border border-pink-100">
+                    <p class="text-sm font-bold text-pink-700 uppercase mb-4 tracking-widest">Respiration Types</p>
+                    <div class="flex justify-around">
+                        <div class="flex flex-col items-center">
+                            <span class="text-4xl">🌬️</span>
+                            <p class="text-xs font-bold mt-2">AEROBIC<br>(With Oxygen)</p>
+                        </div>
+                        <div class="flex flex-col items-center">
+                            <span class="text-4xl">🚫🌬️</span>
+                            <p class="text-xs font-bold mt-2">ANAEROBIC<br>(Without Oxygen)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Aerobic Respiration -->
+        <section class="card border-l-8 border-pink-500">
+            <h2 class="text-3xl font-bold text-pink-900 mb-6">2. Aerobic Respiration</h2>
+            <p class="mb-6">This process occurs in the <strong>Mitochondria</strong> of your cells. It is highly efficient and provides the most energy.</p>
+            
+            <div class="equation-box mb-8">
+                <p class="text-xl md:text-2xl">
+                    <span class="text-orange-600">Glucose</span> + <span class="text-blue-600">Oxygen</span> 
+                    <span class="text-pink-500 mx-4">→</span> 
+                    <span class="text-blue-400">Carbon Dioxide</span> + <span class="text-cyan-500">Water</span> + <span class="text-pink-700">ENERGY</span>
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div class="bg-white p-4 rounded-2xl shadow-inner border border-pink-50">
+                    <!-- Mitochondria Vector -->
+                    <svg viewBox="0 0 200 120">
+                        <path d="M20 60 Q20 20 100 20 T180 60 Q180 100 100 100 T20 60" fill="#fbcfe8" stroke="#be185d" stroke-width="2"/>
+                        <path d="M40 50 Q60 30 80 50 T120 50 T160 50" fill="none" stroke="#be185d" stroke-width="2" stroke-dasharray="2 1"/>
+                        <path d="M40 70 Q60 90 80 70 T120 70 T160 70" fill="none" stroke="#be185d" stroke-width="2" stroke-dasharray="2 1"/>
+                        <text x="100" y="65" text-anchor="middle" font-size="8" font-weight="bold" fill="#be185d">Inner Fold (Cristae)</text>
+                    </svg>
+                </div>
+                <div class="space-y-4">
+                    <h4 class="font-bold text-pink-800">Did you know?</h4>
+                    <p class="text-sm">Aerobic respiration is the **reverse of photosynthesis**. While plants combine CO<sub>2</sub> and H<sub>2</sub>O to make glucose, we break glucose down to release those same gases.</p>
+                    <div class="p-4 bg-pink-50 rounded-xl text-xs">
+                        <p><strong>Note:</strong> Active cells like muscle cells or sperm cells contain thousands of mitochondria because they need huge amounts of energy!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Gas Exchange Task -->
+        <section class="card bg-pink-50 border-2 border-pink-200">
+            <h2 class="text-3xl font-bold text-pink-900 mb-6">3. How do materials reach the cells?</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+                <div class="space-y-4 text-sm leading-relaxed">
+                    <!-- Word bank added for fill-in-the-blanks -->
+                    <div class="bg-white/60 p-4 rounded-xl border border-pink-200 shadow-sm mb-4">
+                        <p class="text-[10px] font-bold text-pink-800 uppercase tracking-widest mb-2">Word Bank:</p>
+                        <div class="flex flex-wrap gap-2 text-[10px] font-bold text-pink-700">
+                            <span class="bg-pink-100 px-2 py-1 rounded border border-pink-200">Glucose</span>
+                            <span class="bg-pink-100 px-2 py-1 rounded border border-pink-200">Digestion</span>
+                            <span class="bg-pink-100 px-2 py-1 rounded border border-pink-200">Diffuses</span>
+                            <span class="bg-pink-100 px-2 py-1 rounded border border-pink-200">Intestines</span>
+                            <span class="bg-pink-100 px-2 py-1 rounded border border-pink-200">Oxygen</span>
+                            <span class="bg-pink-100 px-2 py-1 rounded border border-pink-200">Haemoglobin</span>
+                        </div>
+                    </div>
+                    
+                    <p>Carbohydrates are broken down into <input type="text" id="c1" class="cloze-input" placeholder="???"> by <input type="text" id="c2" class="cloze-input" placeholder="???">.</p>
+                    <p>Glucose <input type="text" id="c3" class="cloze-input" placeholder="???"> through the walls of the small <input type="text" id="c4" class="cloze-input" placeholder="???"> into the blood.</p>
+                    <p><input type="text" id="c5" class="cloze-input" placeholder="???"> diffuses through lungs and binds to <input type="text" id="c6" class="cloze-input" placeholder="???"> in red blood cells.</p>
+                    <button onclick="checkGasExchange()" class="btn-action text-xs">Check Answers</button>
+                    <p id="gas-feedback" class="font-bold text-pink-600 mt-2"></p>
+                </div>
+                <div class="bg-white p-4 rounded-3xl border border-pink-200">
+                    <h4 class="text-[10px] uppercase font-bold text-stone-400 mb-4">Red Blood Cell Diffusion</h4>
+                    <svg viewBox="0 0 200 100">
+                        <!-- Alveolus -->
+                        <circle cx="40" cy="50" r="30" fill="#fef2f2" stroke="#ef4444" stroke-dasharray="4"/>
+                        <text x="40" y="52" text-anchor="middle" font-size="6" fill="#ef4444">Alveolus</text>
+                        <!-- RBC -->
+                        <ellipse cx="140" cy="50" rx="25" ry="15" fill="#f87171" />
+                        <text x="140" y="52" text-anchor="middle" font-size="6" fill="white">Red Blood Cell</text>
+                        <!-- Arrows -->
+                        <path d="M70 50 L110 50" stroke="#3b82f6" stroke-width="2" marker-end="url(#arrow-o2)"/>
+                        <defs>
+                            <marker id="arrow-o2" markerWidth="10" markerHeight="7" refX="0" refY="3.5" orient="auto">
+                                <polygon points="0 0, 5 3.5, 0 7" fill="#3b82f6" />
+                            </marker>
+                        </defs>
+                        <text x="90" y="45" text-anchor="middle" font-size="5" fill="#3b82f6">Oxygen In</text>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Anaerobic Respiration -->
+        <section class="card">
+            <h2 class="text-3xl font-bold text-pink-900 mb-6">4. Anaerobic Respiration</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="space-y-4">
+                    <p>During vigorous exercise, your body can't breathe fast enough to supply all the oxygen needed. Cells switch to **Anaerobic Respiration** in the <strong>Cytoplasm</strong>.</p>
+                    <div class="equation-box">
+                        <p class="text-lg"><span class="text-orange-600">Glucose</span> <span class="text-pink-500">→</span> <span class="text-red-600">Lactic Acid</span> + <span class="text-pink-700">Small Energy</span></p>
+                    </div>
+                    <div class="p-4 bg-red-50 border border-red-100 rounded-xl text-xs text-red-800">
+                        <p>⚠️ <strong>DANGER:</strong> Lactic acid build-up causes muscle fatigue and painful cramps.</p>
+                    </div>
+                </div>
+                <div class="space-y-4">
+                    <h4 class="font-bold text-pink-800">Oxygen Debt</h4>
+                    <p class="text-sm">After exercise, you pant heavily to "repay" the **Oxygen Debt**. This oxygen is used to break down the lactic acid back into CO<sub>2</sub> and Water.</p>
+                    <div class="bg-stone-50 p-4 rounded-xl border border-stone-200">
+                        <p class="text-[10px] uppercase font-bold text-stone-500 mb-2">Recovery Profile</p>
+                        <svg viewBox="0 0 200 100" class="h-32">
+                            <polyline points="0,20 50,20 100,80 150,80 200,20" fill="none" stroke="#be185d" stroke-width="2"/>
+                            <text x="20" y="15" font-size="8">Rest</text>
+                            <text x="75" y="50" font-size="8" fill="#be185d">Exercise</text>
+                            <text x="160" y="50" font-size="8">Recovery</text>
+                            <line x1="0" y1="90" x2="200" y2="90" stroke="black" />
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Fermentation -->
+        <section class="card bg-amber-50/30 border-2 border-amber-100">
+            <h2 class="text-3xl font-bold text-amber-900 mb-6">5. Fermentation in Yeast</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div class="space-y-4">
+                    <p>Yeast is a fungus that respires anaerobically to produce **Alcohol** and **Carbon Dioxide**. This is called <strong>Fermentation</strong>.</p>
+                    <div class="equation-box bg-amber-100 border-amber-200">
+                        <p class="text-lg font-bold"><span class="text-orange-600">Glucose</span> → <span class="text-amber-700">Alcohol</span> + <span class="text-amber-900">CO<sub>2</sub></span></p>
+                    </div>
+                    <ul class="text-sm space-y-2">
+                        <li>🍞 <strong>Bread:</strong> CO<sub>2</sub> bubbles make dough rise.</li>
+                        <li>🍺 <strong>Beer/Wine:</strong> Yeast turns sugar in grains/fruit into alcohol.</li>
+                    </ul>
+                </div>
+                <div class="flex justify-center">
+                    <!-- Budding Yeast SVG -->
+                    <svg viewBox="0 0 100 100" class="w-48">
+                        <circle cx="40" cy="60" r="30" fill="#fcd34d" stroke="#92400e" stroke-width="2" />
+                        <circle cx="70" cy="40" r="15" fill="#fcd34d" stroke="#92400e" stroke-width="2" />
+                        <circle cx="45" cy="55" r="5" fill="#fef3c7" />
+                        <text x="50" y="95" text-anchor="middle" font-size="8" font-weight="bold" fill="#92400e">Budding Yeast Cell</text>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 6: Yeast Investigation Lab -->
+        <section class="card bg-stone-900 text-white">
+            <h2 class="text-3xl font-bold text-pink-400 mb-4">6. Lab: Mass of Yeast vs CO<sub>2</sub></h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center mb-8">
+                <div class="space-y-4">
+                    <p class="text-sm text-pink-100 italic">"Raj investigated how the mass of yeast affects the volume of carbon dioxide produced during fermentation."</p>
+                    <div class="bg-white/10 p-4 rounded-2xl border border-white/20">
+                        <h4 class="font-bold text-xs uppercase text-pink-300 mb-2">Experimental Setup Diagram</h4>
+                        <svg viewBox="0 0 240 160" class="w-full">
+                            <rect x="140" y="30" width="80" height="20" fill="none" stroke="white" stroke-width="2"/>
+                            <rect x="150" y="35" width="2" height="10" fill="white"/>
+                            <rect x="160" y="35" width="2" height="10" fill="white"/>
+                            <rect x="170" y="35" width="2" height="10" fill="white"/>
+                            <rect x="140" y="38" width="50" height="4" fill="white" opacity="0.3"/>
+                            <text x="180" y="25" fill="#f9a8d4" font-size="10" font-weight="bold">1</text>
+                            <path d="M80 60 L80 40 L140 40" fill="none" stroke="white" stroke-width="3"/>
+                            <path d="M60 130 L100 130 L85 70 L75 70 Z" fill="white" fill-opacity="0.1" stroke="white" stroke-width="2"/>
+                            <rect x="73" y="60" width="14" height="15" fill="#92400e"/>
+                            <rect x="62" y="110" width="36" height="20" fill="#fcd34d" opacity="0.4"/>
+                            <circle cx="70" cy="115" r="2" fill="white" opacity="0.8"/>
+                            <circle cx="85" cy="120" r="2" fill="white" opacity="0.8"/>
+                            <circle cx="78" cy="112" r="2" fill="white" opacity="0.8"/>
+                            <text x="50" y="80" fill="#f9a8d4" font-size="10" font-weight="bold">2</text>
+                            <text x="70" y="145" fill="white" font-size="8" text-anchor="middle">Sugar, Yeast & Water</text>
+                        </svg>
+                    </div>
+                </div>
+                <div class="space-y-4">
+                    <p class="text-sm mb-2 text-pink-100 font-bold uppercase">Lab Analysis Questions:</p>
+                    <div class="space-y-4 text-xs">
+                        <div>
+                            <p>1. Name equipment 1 and 2:</p>
+                            <div class="flex items-center mt-1">
+                                <input type="text" id="q-eq1" class="analysis-input w-full" placeholder="1: ...">
+                                <span id="q-eq1-mark" class="marker"></span>
+                            </div>
+                            <div class="flex items-center mt-1">
+                                <input type="text" id="q-eq2" class="analysis-input w-full" placeholder="2: ...">
+                                <span id="q-eq2-mark" class="marker"></span>
+                            </div>
+                        </div>
+                        <div>
+                            <p>2. Identify the Independent Variable:</p>
+                            <div class="flex items-center mt-1">
+                                <input type="text" id="q-iv" class="analysis-input w-full" placeholder="Variable changed...">
+                                <span id="q-iv-mark" class="marker"></span>
+                            </div>
+                        </div>
+                        <div>
+                            <p>3. Identify the anomalous value in Trial 2:</p>
+                            <div class="flex items-center mt-1">
+                                <input type="number" id="q-anomaly" class="analysis-input w-32" placeholder="Value?"> cm³
+                                <span id="q-anomaly-mark" class="marker"></span>
+                            </div>
+                        </div>
+                        <div>
+                            <p>4. Estimate the volume for 7g mass using the curve:</p>
+                            <div class="flex items-center mt-1">
+                                <input type="number" step="0.1" id="q-est" class="analysis-input w-32" placeholder="Volume?"> cm³
+                                <span id="q-est-mark" class="marker"></span>
+                            </div>
+                        </div>
+                        <div>
+                            <p>5. Describe the pattern in the graph:</p>
+                            <div class="flex items-start mt-1">
+                                <textarea id="q-pattern" class="analysis-input w-full h-12 py-1" placeholder="As mass increases..."></textarea>
+                                <span id="q-pattern-mark" class="marker"></span>
+                            </div>
+                        </div>
+                        <button onclick="checkLabQuestions()" class="btn-action bg-pink-500 hover:bg-pink-400 text-pink-950 mt-2">Mark Questions</button>
+                        <div id="q-feedback-container" class="mt-4 p-3 bg-white/5 rounded-xl hidden border border-white/10">
+                            <p id="q-feedback" class="font-bold text-white mb-2"></p>
+                            <div class="text-[10px] text-pink-200 border-t border-white/10 pt-2 space-y-1">
+                                <p><strong>Suggested Answers:</strong></p>
+                                <p>1. Equipment: Gas Syringe (1) and Conical Flask (2).</p>
+                                <p>2. Independent Variable: Mass of Yeast.</p>
+                                <p>3. Anomalous Value: 45 cm³.</p>
+                                <p>4. Estimate for 7g: ~32.5 cm³.</p>
+                                <p>5. Pattern: As the mass of yeast increases, the volume of CO₂ increases.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <p class="text-sm mb-6 text-pink-100">Calculate the average volume for each mass of yeast. Exclude anomalous results!</p>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+                <div class="overflow-x-auto text-pink-900">
+                    <table class="w-full bg-white rounded-2xl shadow overflow-hidden text-xs">
+                        <thead class="bg-pink-700 text-white uppercase tracking-wider">
+                            <tr>
+                                <th class="p-3">Yeast (g)</th>
+                                <th class="p-3">T1 (cm³)</th>
+                                <th class="p-3">T2 (cm³)</th>
+                                <th class="p-3">T3 (cm³)</th>
+                                <th class="p-3 bg-pink-800">Average</th>
+                            </tr>
+                        </thead>
+                        <tbody class="data-table">
+                            <tr><td class="p-2 text-center bg-pink-50">2</td><td>12</td><td>14</td><td>10</td><td><input type="number" id="avg-2" oninput="updateLabChart()"></td></tr>
+                            <tr><td class="p-2 text-center bg-pink-50">4</td><td>16</td><td>18</td><td>20</td><td><input type="number" id="avg-4" oninput="updateLabChart()"></td></tr>
+                            <tr><td class="p-2 text-center bg-pink-50">6</td><td>26</td><td>30</td><td>25</td><td><input type="number" id="avg-6" oninput="updateLabChart()"></td></tr>
+                            <tr><td class="p-2 text-center bg-pink-50">8</td><td>36</td><td class="bg-red-200">45</td><td>36</td><td><input type="number" id="avg-8" oninput="updateLabChart()"></td></tr>
+                            <tr><td class="p-2 text-center bg-pink-50">10</td><td>42</td><td>44</td><td>46</td><td><input type="number" id="avg-10" oninput="updateLabChart()"></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="bg-white p-6 rounded-2xl flex flex-col justify-end ml-4">
+                    <h4 class="text-center font-bold text-pink-900 mb-8 uppercase text-sm">CO<sub>2</sub> Production Curve</h4>
+                    <div class="relative h-48 w-full border-b-2 border-l-2 border-pink-200 ml-4 mb-4">
+                        <div class="absolute -left-6 top-0 h-full flex flex-col justify-between text-[8px] font-bold text-pink-500 py-1">
+                            <span>50</span><span>40</span><span>30</span><span>20</span><span>10</span><span>0</span>
+                        </div>
+                        <div class="absolute -bottom-5 left-0 w-full flex justify-between text-[8px] font-bold text-pink-500 px-1">
+                            <span>0</span><span>2</span><span>4</span><span>6</span><span>8</span><span>10</span>
+                        </div>
+                        <div class="absolute -left-14 top-1/2 -rotate-90 text-[10px] text-pink-500 font-bold uppercase whitespace-nowrap">Volume CO<sub>2</sub> (cm³)</div>
+                        <svg id="lab-svg" viewBox="0 0 100 50" class="w-full h-full" preserveAspectRatio="none">
+                            <polyline id="lab-line" fill="none" stroke="#be185d" stroke-width="1.5" points="" />
+                            <g id="lab-points"></g>
+                        </svg>
+                        <div class="absolute -bottom-10 left-1/2 -translate-x-1/2 text-[10px] text-pink-500 font-bold uppercase whitespace-nowrap">Mass of Yeast (g)</div>
+                    </div>
+                </div>
+            </div>
+            <div id="lab-mark-msg" class="mt-8 text-center font-bold text-xl h-8"></div>
+        </section>
+
+        <!-- Section 7: Plenary True/False -->
+        <section class="card bg-pink-900 text-white">
+            <h2 class="text-3xl font-bold mb-8 text-pink-300 text-center">Plenary: True or False?</h2>
+            <div class="space-y-4 max-w-2xl mx-auto text-sm">
+                <div class="flex items-center justify-between p-3 bg-white/10 rounded-xl">
+                    <span>1. Respiration is an endothermic reaction.</span>
+                    <select class="quiz-sel bg-pink-800 text-white border-none rounded px-2" data-ans="false">
+                        <option value="">Select...</option>
+                        <option value="true">True</option>
+                        <option value="false">False</option>
+                    </select>
+                </div>
+                <div class="flex items-center justify-between p-3 bg-white/10 rounded-xl">
+                    <span>2. Aerobic respiration happens in the mitochondria.</span>
+                    <select class="quiz-sel bg-pink-800 text-white border-none rounded px-2" data-ans="true">
+                        <option value="">Select...</option>
+                        <option value="true">True</option>
+                        <option value="false">False</option>
+                    </select>
+                </div>
+                <div class="flex items-center justify-between p-3 bg-white/10 rounded-xl">
+                    <span>3. Lactic acid is a product of aerobic respiration.</span>
+                    <select class="quiz-sel bg-pink-800 text-white border-none rounded px-2" data-ans="false">
+                        <option value="">Select...</option>
+                        <option value="true">True</option>
+                        <option value="false">False</option>
+                    </select>
+                </div>
+                <div class="flex items-center justify-between p-3 bg-white/10 rounded-xl">
+                    <span>4. Yeast fermentation produces alcohol and CO<sub>2</sub>.</span>
+                    <select class="quiz-sel bg-pink-800 text-white border-none rounded px-2" data-ans="true">
+                        <option value="">Select...</option>
+                        <option value="true">True</option>
+                        <option value="false">False</option>
+                    </select>
+                </div>
+            </div>
+            <div class="mt-12 text-center">
+                <button onclick="checkPlenary()" class="btn-action bg-pink-500 text-pink-950 hover:bg-pink-400">Mark My Work</button>
+                <div id="plenary-score" class="mt-6 text-2xl font-bold text-pink-300 h-10"></div>
+            </div>
+        </section>
+
+    </div>
+
+    <footer class="max-w-5xl mx-auto mt-16 py-8 text-center text-pink-700 border-t border-pink-200">
+        <p>© 2026 Biology Interactive - Respiration Module</p>
+    </footer>
+
+    <script>
+        // Gas Exchange Marking
+        function checkGasExchange() {
+            const answers = ['glucose', 'digestion', 'diffuses', 'intestines', 'oxygen', 'haemoglobin'];
+            let correct = 0;
+            for(let i=1; i<=6; i++) {
+                const input = document.getElementById('c' + i);
+                if (input.value.trim().toLowerCase() === answers[i-1]) {
+                    input.style.color = "#10b981";
+                    correct++;
+                } else {
+                    input.style.color = "#ef4444";
+                }
+            }
+            document.getElementById('gas-feedback').innerText = correct === 6 ? "✓ Well done!" : "Check your spelling!";
+        }
+
+        // Concisely Mark Lab Questions with Suggested Answers
+        function checkLabQuestions() {
+            const mark = (id, condition) => {
+                const el = document.getElementById(id + '-mark');
+                if (condition) {
+                    el.innerText = "✓";
+                    el.style.color = "#4ade80";
+                    return 1;
+                } else {
+                    el.innerText = "✗";
+                    el.style.color = "#f87171";
+                    return 0;
+                }
+            };
+
+            let score = 0;
+            score += mark('q-eq1', document.getElementById('q-eq1').value.toLowerCase().includes('gas syringe'));
+            score += mark('q-eq2', document.getElementById('q-eq2').value.toLowerCase().includes('conical flask'));
+            score += mark('q-iv', document.getElementById('q-iv').value.toLowerCase().includes('mass of yeast'));
+            score += mark('q-anomaly', document.getElementById('q-anomaly').value == "45");
+            score += mark('q-est', document.getElementById('q-est').value == "32.5");
+            const pat = document.getElementById('q-pattern').value.toLowerCase();
+            score += mark('q-pattern', pat.includes('increase') && (pat.includes('mass') || pat.includes('yeast')));
+
+            const fb = document.getElementById('q-feedback');
+            const container = document.getElementById('q-feedback-container');
+            
+            fb.innerText = score === 6 ? "✓ All correct!" : "Score: " + score + "/6";
+            container.classList.remove('hidden');
+        }
+
+        // Lab Data Logic
+        const labAnswers = {2: 12, 4: 18, 6: 27, 8: 36, 10: 44};
+        
+        function updateLabChart() {
+            const masses = [2, 4, 6, 8, 10];
+            const polyline = document.getElementById('lab-line');
+            const pointsGroup = document.getElementById('lab-points');
+            pointsGroup.innerHTML = '';
+            let pointsString = "";
+            let allCorrect = true;
+
+            masses.forEach(m => {
+                const input = document.getElementById('avg-' + m);
+                const val = parseFloat(input.value) || 0;
+                const x = (m / 10) * 100;
+                const y = 50 - ((val / 50) * 50);
+                
+                if (val > 0) {
+                    pointsString += `${x},${y} `;
+                    const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+                    circle.setAttribute("cx", x); circle.setAttribute("cy", y); circle.setAttribute("r", 1.5);
+                    circle.setAttribute("fill", "#be185d");
+                    pointsGroup.appendChild(circle);
+                }
+                if (val !== labAnswers[m]) allCorrect = false;
+            });
+
+            polyline.setAttribute('points', pointsString);
+            const msg = document.getElementById('lab-mark-msg');
+            msg.innerText = allCorrect ? "🌟 Calculations Correct!" : "";
+        }
+
+        // Plenary Marking
+        function checkPlenary() {
+            let score = 0;
+            const selects = document.querySelectorAll('.quiz-sel');
+            selects.forEach(s => {
+                if (s.value === s.dataset.ans) {
+                    s.parentElement.style.backgroundColor = "rgba(16, 185, 129, 0.2)";
+                    score++;
+                } else {
+                    s.parentElement.style.backgroundColor = "rgba(239, 68, 68, 0.2)";
+                }
+            });
+            document.getElementById('plenary-score').innerText = `Final Score: ${score} / ${selects.length}`;
+        }
+    </script>
+</body>
+</html>
